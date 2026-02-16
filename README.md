@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rain Simulation
 
-## Getting Started
+An interactive physics simulation of rain hitting a liquid surface, featuring both **2D** and **3D** visualizations with real-time adjustable parameters.
 
-First, run the development server:
+## ✨ Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Dual Visualization Modes** — Switch between a 2D canvas simulation and a fully interactive 3D scene powered by Three.js
+- **Real-Time Controls** — Adjust drop size, speed, wind angle, rain density, liquid viscosity, and surface tension on the fly
+- **Playback Controls** — Play, pause, reset, and adjust simulation speed (0.25× to 4×)
+- **Immersive Audio** — Subtle procedural rain ambience and impact sounds generated via Web Audio API
+- **Keyboard Shortcuts** — Spacebar (play/pause), R (reset), M (mute), [ ] (speed), 1/2 (switch mode)
+- **Responsive Design** — Fully functional on desktop and mobile devices
+- **Glassmorphism UI** — Sleek, modern control panel with backdrop blur effects
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠 Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Technology | Purpose |
+|---|---|
+| [Next.js 15](https://nextjs.org/) | React framework & SSR |
+| [React Three Fiber](https://docs.pmnd.rs/react-three-fiber) | Declarative 3D rendering |
+| [Three.js](https://threejs.org/) | WebGL 3D engine |
+| [Tailwind CSS v4](https://tailwindcss.com/) | Utility-first styling |
+| [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) | Procedural audio |
+| [TypeScript](https://www.typescriptlang.org/) | Type safety |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🎮 Controls
 
-## Learn More
+| Input | Action |
+|---|---|
+| `Space` | Play / Pause |
+| `R` | Reset simulation |
+| `M` | Toggle sound |
+| `[` / `]` | Decrease / Increase speed |
+| `1` / `2` | Switch to 2D / 3D mode |
 
-To learn more about Next.js, take a look at the following resources:
+## 🚀 Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This project is optimized for deployment on [Vercel](https://vercel.com). Simply connect the repository and deploy — no additional configuration needed.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 👤 Credits
 
-## Deploy on Vercel
+Developed by **Henry Tolenaar**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📄 License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
