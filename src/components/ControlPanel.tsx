@@ -66,9 +66,9 @@ export default function ControlPanel() {
             </svg>
           </button>
         ) : (
-          <div className="bg-black/50 backdrop-blur-2xl border border-white/[0.08] rounded-xl overflow-hidden">
+          <div className="bg-black/50 backdrop-blur-2xl border border-white/[0.08] rounded-xl" style={{ padding: '20px' }}>
             {/* Header */}
-            <div className="flex items-center justify-between px-5 pt-4 pb-2">
+            <div className="flex items-center justify-between pb-2">
               <span className="text-[11px] font-medium text-white/50 uppercase tracking-widest">Controls</span>
               <div className="flex items-center gap-1">
                 <button
@@ -93,7 +93,7 @@ export default function ControlPanel() {
 
             {/* Shortcuts */}
             {showShortcuts && (
-              <div className="mx-5 mb-2 p-2.5 rounded-lg bg-white/[0.04] border border-white/[0.05]">
+              <div className="mb-2 p-2.5 rounded-lg bg-white/[0.04] border border-white/[0.05]">
                 <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[10px]">
                   {[
                     ['Space', 'Play / Pause'],
@@ -112,7 +112,7 @@ export default function ControlPanel() {
             )}
 
             {/* Sliders */}
-            <div className="px-5 pb-3 space-y-3 max-h-[35vh] overflow-y-auto overscroll-contain
+            <div className="pb-3 space-y-3 max-h-[35vh] overflow-y-auto overscroll-contain
               scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
               {SLIDERS.map((s) => (
                 <div key={s.key}>
@@ -144,7 +144,7 @@ export default function ControlPanel() {
             </div>
 
             {/* Playback controls */}
-            <div className="px-5 py-3 border-t border-white/[0.06] flex items-center gap-1.5">
+            <div className="py-3 border-t border-white/[0.06] flex items-center gap-1.5">
               {/* Play / Pause */}
               <button
                 onClick={togglePlay}
@@ -224,7 +224,7 @@ export default function ControlPanel() {
             </div>
 
             {/* Credit */}
-            <div className="px-5 pb-3 pt-0.5">
+            <div className="pt-0.5">
               <p className="text-[9px] text-white/15 tracking-wider text-right">
                 by Henry Tolenaar
               </p>
