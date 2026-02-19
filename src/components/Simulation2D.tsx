@@ -192,13 +192,13 @@ export default function Simulation2D({ onImpact }: { onImpact?: () => void }) {
         }
       }
 
-      // Draw drops — elongated along velocity direction, not rotated awkwardly
+      // Draw drops — elongated along velocity direction
       for (const d of dropsRef.current) {
         ctx.save();
         ctx.translate(d.x, d.y);
-        // Rotate drop to align with its travel direction
-        const travelAngle = Math.atan2(1, Math.tan(d.angle)); // direction of fall
-        ctx.rotate(d.angle);
+        // Negate the angle: canvas rotate() is CCW for negative values,
+        // but drops falling to the left need CW rotation to lean that way
+        ctx.rotate(-d.angle);
         ctx.fillStyle = 'rgba(150, 200, 255, 0.6)';
         ctx.beginPath();
         ctx.ellipse(0, 0, d.size * 0.35, d.size * 1.4, 0, 0, Math.PI * 2);
