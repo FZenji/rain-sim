@@ -9,6 +9,7 @@ import * as THREE from 'three';
 const MAX_DROPS = 2000;
 const MAX_RIPPLES = 200;
 const MAX_SPLASHES = 500;
+const SURFACE_Y = 0;
 
 function RainDrops() {
   const { state } = useSimulation();
@@ -67,13 +68,12 @@ function RainDrops() {
       }
 
       // Update
-      const surfaceY = 0;
       for (let i = 0; i < MAX_DROPS; i++) {
         const d = drops.current[i];
         if (!d.active) continue;
         d.pos.y -= d.speed * speed;
-        d.pos.x += Math.sin(angleRad) * d.speed * speed * 0.5;
-        if (d.pos.y <= surfaceY) {
+        d.pos.x += Math.tan(angleRad) * d.speed * speed;
+        if (d.pos.y <= SURFACE_Y) {
           d.active = false;
         }
       }
@@ -111,7 +111,6 @@ function RainDrops() {
 
 function LiquidSurface() {
   const { state } = useSimulation();
-  const meshRef = useRef<THREE.Mesh>(null);
   const geoRef = useRef<THREE.PlaneGeometry>(null);
   const stateRef = useRef(state);
   stateRef.current = state;
@@ -136,12 +135,12 @@ function LiquidSurface() {
   });
 
   return (
-    <mesh ref={meshRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, SURFACE_Y, 0]}>
       <planeGeometry ref={geoRef} args={[24, 24, 64, 64]} />
       <meshStandardMaterial
         color="#1a5080"
         transparent
-        opacity={0.8}
+        opacity={0.85}
         metalness={0.3}
         roughness={0.4}
         side={THREE.DoubleSide}
@@ -195,7 +194,11 @@ function Ripples() {
       const spawnCount = Math.ceil(s.params.rainDensity * 0.06 * s.playbackSpeed);
       for (let i = 0; i < spawnCount; i++) {
         const r = ripples.current[spawnIdx.current % MAX_RIPPLES];
-        r.pos.set((Math.random() - 0.5) * 20, 0.01, (Math.random() - 0.5) * 20);
+        r.pos.set(
+          (Math.random() - 0.5) * 20,
+          SURFACE_Y + 0.02,  // Just above the surface
+          (Math.random() - 0.5) * 20
+        );
         r.radius = 0.01;
         r.maxRadius = 0.3 + s.params.dropSize * 0.06 + s.params.surfaceTension * 0.3;
         r.opacity = 0.6;
@@ -281,7 +284,7 @@ function SplashParticles() {
         const p = particles.current[spawnIdx.current % MAX_SPLASHES];
         const x = (Math.random() - 0.5) * 20;
         const z = (Math.random() - 0.5) * 20;
-        p.pos.set(x, 0, z);
+        p.pos.set(x, SURFACE_Y, z);
         const angle = Math.random() * Math.PI * 2;
         const spd = 0.02 + Math.random() * 0.04 * (1 - s.params.liquidViscosity);
         p.vel.set(Math.cos(angle) * spd, 0.03 + Math.random() * 0.05, Math.sin(angle) * spd);
@@ -296,7 +299,7 @@ function SplashParticles() {
         p.pos.add(p.vel.clone().multiplyScalar(speed));
         p.vel.y -= 0.002 * speed;
         p.life -= 0.025 * speed;
-        if (p.life <= 0 || p.pos.y < -0.1) p.active = false;
+        if (p.life <= 0 || p.pos.y < SURFACE_Y - 0.1) p.active = false;
       }
     }
 
@@ -337,10 +340,10 @@ function Scene() {
       <Ripples />
       <SplashParticles />
 
-      {/* Liquid bottom (dark plane below surface) */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2, 0]}>
-        <planeGeometry args={[30, 30]} />
-        <meshStandardMaterial color="#0a1a2a" />
+      {/* Liquid depth volume — box below the surface */}
+      <mesh position={[0, SURFACE_Y - 1.5, 0]}>
+        <boxGeometry args={[24, 3, 24]} />
+        <meshStandardMaterial color="#0d2840" transparent opacity={0.9} />
       </mesh>
 
       <OrbitControls

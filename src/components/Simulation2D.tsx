@@ -104,16 +104,26 @@ export default function Simulation2D({ onImpact }: { onImpact?: () => void }) {
       if (s.isPlaying) {
         const speed = s.playbackSpeed * dt;
         const { params } = s;
+        const angleRad = params.rainAngle * (Math.PI / 180);
 
-        // Spawn drops
+        // Calculate horizontal drift over full fall distance to compensate spawn area
+        const fallDistance = surfaceY + 50; // total fall from spawn to surface
+        const horizontalDrift = Math.abs(Math.tan(angleRad)) * fallDistance;
+
+        // Spawn drops — widen spawn area to compensate for wind angle drift
         const spawnCount = Math.ceil(params.rainDensity * 0.3 * speed);
         for (let i = 0; i < spawnCount; i++) {
+          // Extend spawn range so rain always covers the full screen width
+          const extraLeft = angleRad > 0 ? horizontalDrift : 0;
+          const extraRight = angleRad < 0 ? horizontalDrift : 0;
+          const spawnX = -extraLeft + Math.random() * (w + extraLeft + extraRight);
+
           dropsRef.current.push({
-            x: Math.random() * (w + 100) - 50,
+            x: spawnX,
             y: -10 - Math.random() * 40,
             speed: params.dropSpeed * (0.7 + Math.random() * 0.6),
             size: params.dropSize * (0.5 + Math.random() * 0.5),
-            angle: params.rainAngle * (Math.PI / 180),
+            angle: angleRad,
           });
         }
 
@@ -122,7 +132,8 @@ export default function Simulation2D({ onImpact }: { onImpact?: () => void }) {
         for (let i = drops.length - 1; i >= 0; i--) {
           const d = drops[i];
           d.y += d.speed * speed;
-          d.x += Math.sin(d.angle) * d.speed * speed * 0.5;
+          // Positive angle = wind blowing right, drops drift right
+          d.x += Math.tan(d.angle) * d.speed * speed;
 
           if (d.y >= surfaceY) {
             // Spawn ripple
@@ -181,14 +192,16 @@ export default function Simulation2D({ onImpact }: { onImpact?: () => void }) {
         }
       }
 
-      // Draw drops
-      ctx.fillStyle = 'rgba(150, 200, 255, 0.6)';
+      // Draw drops — elongated along velocity direction, not rotated awkwardly
       for (const d of dropsRef.current) {
         ctx.save();
         ctx.translate(d.x, d.y);
+        // Rotate drop to align with its travel direction
+        const travelAngle = Math.atan2(1, Math.tan(d.angle)); // direction of fall
         ctx.rotate(d.angle);
+        ctx.fillStyle = 'rgba(150, 200, 255, 0.6)';
         ctx.beginPath();
-        ctx.ellipse(0, 0, d.size * 0.3, d.size * 1.2, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 0, d.size * 0.35, d.size * 1.4, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
